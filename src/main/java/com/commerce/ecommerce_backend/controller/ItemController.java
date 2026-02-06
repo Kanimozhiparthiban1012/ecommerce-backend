@@ -6,7 +6,8 @@ import org.springframework.web.bind.annotation.*;
 
 import com.commerce.ecommerce_backend.model.Item;
 import com.commerce.ecommerce_backend.service.ItemService;
-@CrossOrigin(origins = "*")   
+
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/items")
 public class ItemController {
@@ -22,6 +23,10 @@ public class ItemController {
 
         if (item.getName() == null || item.getName().isEmpty()) {
             return ResponseEntity.badRequest().body("Item name is required");
+        }
+
+        if (item.getDescription() == null || item.getDescription().isEmpty()) {
+            return ResponseEntity.badRequest().body("Description is required");
         }
 
         if (item.getPrice() <= 0) {
